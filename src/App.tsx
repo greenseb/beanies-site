@@ -1,6 +1,8 @@
 import { About } from "./components/About";
 import { BookingForm } from "./components/BookingForm";
+import { useState } from "react";
 import { ComingSoon } from "./components/ComingSoon";
+import { isUnlocked } from "./components/ComingSoon/unlock";
 import { Footer } from "./components/Footer";
 import { Gallery } from "./components/Gallery";
 import { Header } from "./components/Header";
@@ -11,7 +13,9 @@ import { StickyBookingBar } from "./components/StickyBookingBar";
 import { flags } from "./content/flags";
 
 export function App() {
-  if (flags.comingSoon) return <ComingSoon />;
+  const [unlocked, setUnlocked] = useState(isUnlocked);
+
+  if (flags.comingSoon && !unlocked) return <ComingSoon onUnlock={() => setUnlocked(true)} />;
 
   return (
     <>

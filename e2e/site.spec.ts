@@ -20,10 +20,42 @@ test.describe("coming soon flag", () => {
       await expect(page.getByRole("heading", { name: /coming soon/i })).toHaveCount(0);
     }
   });
+
+  test.describe("passphrase unlock", () => {
+    test.skip(!flags.comingSoon, "Coming soon page is off");
+
+    test("needs 3 taps on the logo, rejects a wrong passphrase and opens the site for the right one", async ({ page }) => {
+      await page.goto("/");
+      const logo = page.getByRole("img", { name: /beanies/i });
+      await logo.click();
+      await logo.click();
+      await expect(page.getByLabel("Passphrase")).toHaveCount(0);
+      await logo.click();
+
+      const field = page.getByLabel("Passphrase");
+      await field.fill("wrong");
+      await field.press("Enter");
+      await expect(page.getByRole("status")).toContainText("Try again");
+
+      await field.press("Escape");
+      await expect(field).toHaveCount(0);
+
+      await logo.click({ clickCount: 3 });
+      await page.getByLabel("Passphrase").fill("windypops");
+      await page.getByRole("button", { name: "Enter" }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Care that fits your pet");
+
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Care that fits your pet");
+    });
+  });
 });
 
 test.describe("full site", () => {
-  test.skip(flags.comingSoon, "Coming soon page is on");
+  // With the coming soon page on, unlock the way the passphrase does
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("beanies-unlocked", "1"));
+  });
 
   test("has no automatically detectable accessibility violations", async ({ page }) => {
     await page.goto("/");
