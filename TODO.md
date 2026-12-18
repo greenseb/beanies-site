@@ -34,5 +34,6 @@ Planned work, newest ideas at the bottom of each section. Tick items off (and mo
 - [x] Footer social icon links and email (#23)
 - [x] Burger menu open and close animation (#4)
 - [x] Coming soon page behind a feature flag (#5)
+- [x] Hidden passphrase unlock for previewing the full site while the coming soon page is on
 - [x] Playwright e2e tests, CI workflow and iPhone and Android profiles (#5, #9)
 - [x] Coming soon page no longer scrolls on phones
