@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { assetUrl } from "../../content/assetUrl";
-import { logo } from "../../content/photos";
+import { heroPhoto, logo } from "../../content/photos";
 import { Page, UnlockForm } from "./ComingSoon.styles";
 import type { ComingSoonProps } from "./ComingSoon.types";
 import { checkPassphrase, saveUnlocked } from "./unlock";
@@ -17,6 +17,11 @@ export function ComingSoon({ onUnlock }: ComingSoonProps) {
   useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
+
+  // Warm the cache so the hero photo is already there when the site opens
+  useEffect(() => {
+    if (heroPhoto.src) new Image().src = assetUrl(heroPhoto.src);
+  }, []);
 
   function onLogoClick() {
     const now = Date.now();
