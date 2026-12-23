@@ -28,8 +28,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Project-site subpath. Drop --base once the custom domain is live.
-      - run: pnpm build --base=/beanies-site/
+      - run: pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

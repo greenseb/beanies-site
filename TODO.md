@@ -16,7 +16,6 @@ Planned work, newest ideas at the bottom of each section. Tick items off (and mo
 - [ ] Add the real photos (`src/content/photos.ts`, images in `public/images/`).
 - [ ] Set `VITE_FORM_ENDPOINT` (repo variable for the deploy, and `.env` locally) and send a test booking.
 - [ ] Set `comingSoon` to `false` in `src/content/flags.ts` once ready for customers.
-- [ ] Drop `--base=/beanies-site/` from `.github/workflows/deploy.yml` once the custom domain is live.
 
 ## Features
 
@@ -31,6 +30,7 @@ Planned work, newest ideas at the bottom of each section. Tick items off (and mo
 
 ## Done
 
+- [x] Dropped `--base=/beanies-site/` from the deploy workflow now the custom domain is live
 - [x] Footer social icon links and email (#23)
 - [x] Burger menu open and close animation (#4)
 - [x] Coming soon page behind a feature flag (#5)
